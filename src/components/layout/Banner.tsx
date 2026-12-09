@@ -1,10 +1,7 @@
 import { Link } from "react-router-dom";
 import "../../styles/Banner.css";
 import logo from "../../assets/logo.png";
-
-interface CartItem {
-  amount: number;
-}
+import type { CartItem } from "lmj";
 
 interface BannerProps {
   cart: CartItem[];
