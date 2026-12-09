@@ -1,10 +1,4 @@
 declare module "lmj" {
-  export interface CartItem {
-    name: string;
-    price: number;
-    amount: number;
-  }
-
   export interface Plant {
     name: string;
     category: string;
@@ -13,6 +7,10 @@ declare module "lmj" {
     water: number;
     cover: string;
     price: number;
-    description: string;
+    description?: string;
+  }
+
+  export interface CartItem extends Plant {
+    amount: number;
   }
 }

@@ -19,7 +19,9 @@ import aloeVera from "../assets/aloeVera.jpeg";
 import echeveria from "../assets/echeveria.jpeg";
 import crassula from "../assets/crassula.jpg";
 
-export const plantList = [
+import type { Plant } from "lmj";
+
+export const plantList: Plant[] = [
   {
     name: "monstera",
     category: "classique",
