@@ -1,11 +1,11 @@
 import { usePayment } from "../hooks/usePayment";
 import { usePaymentForm } from "../hooks/usePaymentForm";
 import "../styles/PaymentForm.css";
-import type { PaymentResult } from "lmj";
+import type { PaymentSuccess, PaymentFormData } from "lmj";
 
 interface PaymentFormProps {
   amount: number;
-  onSuccess: (result: PaymentResult) => void;
+  onSuccess: (result: PaymentSuccess) => void;
   onCancel: () => void;
 }
 function PaymentForm({ amount, onSuccess, onCancel }: PaymentFormProps) {
@@ -21,10 +21,10 @@ function PaymentForm({ amount, onSuccess, onCancel }: PaymentFormProps) {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    updateField(name, value);
+    updateField(name as keyof PaymentFormData, value);
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     // Validation du formulaire

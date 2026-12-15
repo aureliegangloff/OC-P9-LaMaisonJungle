@@ -14,9 +14,20 @@ declare module "lmj" {
     amount: number;
   }
 
-  export interface PaymentResult {
+  export interface PaymentSuccess {
     transactionId: string;
     amount: number;
     timestamp: string;
+  }
+
+  export interface PaymentData extends PaymentFormData {
+    amount: number;
+  }
+
+  export interface PaymentFormData {
+    cardNumber: string;
+    expiryDate: string;
+    cvv: string;
+    cardholderName: string;
   }
 }
