@@ -15,10 +15,7 @@ function App() {
         <Banner cart={cart} />
 
         <Routes>
-          <Route
-            path="/"
-            element={<HomePage cart={cart} addToCart={addToCart} />}
-          />
+          <Route path="/" element={<HomePage addToCart={addToCart} />} />
           <Route
             path="/cart"
             element={
@@ -31,7 +28,7 @@ function App() {
           />
           <Route
             path="/plant/:id"
-            element={<PlantDetailPage cart={cart} addToCart={addToCart} />}
+            element={<PlantDetailPage addToCart={addToCart} />}
           />
           <Route path="/404" element={<NotFoundPage />} />
           <Route path="*" element={<NotFoundPage />} />

@@ -1,10 +1,11 @@
 import { usePayment } from "../hooks/usePayment";
 import { usePaymentForm } from "../hooks/usePaymentForm";
 import "../styles/PaymentForm.css";
+import type { PaymentResult } from "lmj";
 
 interface PaymentFormProps {
   amount: number;
-  onSuccess: (result: boolean) => void;
+  onSuccess: (result: PaymentResult) => void;
   onCancel: () => void;
 }
 function PaymentForm({ amount, onSuccess, onCancel }: PaymentFormProps) {

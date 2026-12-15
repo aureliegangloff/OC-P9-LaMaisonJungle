@@ -2,14 +2,21 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PaymentForm from "../components/PaymentForm";
 import "../styles/CartPage.css";
+import type { CartItem, PaymentResult } from "lmj";
 
-function CartPage({ cart, clearCart, updateQuantity }) {
+interface CartPageProps {
+  cart: CartItem[];
+  clearCart: () => void;
+  updateQuantity: (name: string, newAmount: number) => void;
+}
+
+function CartPage({ cart, clearCart, updateQuantity }: CartPageProps) {
   const total = cart.reduce(
     (acc, plantType) => acc + plantType.amount * plantType.price,
     0,
   );
   const [showPaymentForm, setShowPaymentForm] = useState(false);
-  const [paymentResult, setPaymentResult] = useState(null);
+  const [paymentResult, setPaymentResult] = useState<PaymentResult | null>(null);
 
   useEffect(() => {
     document.title = `LMJ: ${total}€ d'achats`;

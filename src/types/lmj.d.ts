@@ -7,10 +7,16 @@ declare module "lmj" {
     water: number;
     cover: string;
     price: number;
-    description?: string;
+    description: string;
   }
 
   export interface CartItem extends Plant {
     amount: number;
+  }
+
+  export interface PaymentResult {
+    transactionId: string;
+    amount: number;
+    timestamp: string;
   }
 }

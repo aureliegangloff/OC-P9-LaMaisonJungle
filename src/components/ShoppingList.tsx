@@ -3,9 +3,10 @@ import { plantList } from "../datas/plantList";
 import PlantItem from "./ui/PlantItem";
 import Categories from "./Categories";
 import "../styles/ShoppingList.css";
+import type { CartItem, Plant } from "lmj";
 
 interface ShoppingListProps {
-  addToCart: (item: { name: string; price: number }) => void;
+  addToCart: (item: CartItem) => void;
 }
 
 function ShoppingList({ addToCart }: ShoppingListProps) {
@@ -16,8 +17,8 @@ function ShoppingList({ addToCart }: ShoppingListProps) {
     [],
   );
 
-  const handleAddToCart = (name: string, price: number) => {
-    addToCart({ name, price });
+  const handleAddToCart = (plant: Plant) => {
+    addToCart({ ...plant, amount: 1 });
   };
 
   return (
@@ -29,18 +30,19 @@ function ShoppingList({ addToCart }: ShoppingListProps) {
       />
 
       <ul className="lmj-plant-list">
-        {plantList.map(({ id, cover, name, water, light, price, category }) =>
-          !activeCategory || activeCategory === category ? (
-            <li key={id}>
+        {plantList.map((plant) =>
+          !activeCategory || activeCategory === plant.category ? (
+            <li key={plant.id}>
               <PlantItem
-                id={id}
-                cover={cover}
-                name={name}
-                water={water}
-                light={light}
-                price={price}
-                category={category}
-                onAddToCart={() => handleAddToCart(name, price)}
+                id={plant.id}
+                cover={plant.cover}
+                name={plant.name}
+                water={plant.water}
+                light={plant.light}
+                price={plant.price}
+                category={plant.category}
+                description={plant.description}
+                onAddToCart={() => handleAddToCart(plant)}
               />
             </li>
           ) : null,
