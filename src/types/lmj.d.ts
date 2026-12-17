@@ -9,7 +9,6 @@ declare module "lmj" {
     price: number;
     description: string;
   }
-
   export interface CartItem extends Plant {
     amount: number;
   }
@@ -20,14 +19,13 @@ declare module "lmj" {
     timestamp: string;
   }
 
-  export interface PaymentData extends PaymentFormData {
-    amount: number;
-  }
-
   export interface PaymentFormData {
     cardNumber: string;
     expiryDate: string;
     cvv: string;
     cardholderName: string;
+  }
+  export interface PaymentData extends PaymentFormData {
+    amount: number;
   }
 }

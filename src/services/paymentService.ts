@@ -1,4 +1,4 @@
-import type { PaymentData } from "lmj";
+import type { PaymentData, PaymentFormData } from "lmj";
 
 export class PaymentService {
   static async processPayment(paymentData: PaymentData) {
@@ -25,7 +25,7 @@ export class PaymentService {
     }
   }
 
-  static async validatePaymentMethod(paymentMethod: PaymentData) {
+  static async validatePaymentMethod(paymentMethod: PaymentFormData) {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     const isValid =
